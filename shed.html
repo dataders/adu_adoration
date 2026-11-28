@@ -21,7 +21,55 @@
     .shed-panel dl > div:last-child { padding-bottom: 0; }
     .shed-page { padding-bottom: clamp(3rem, 8vw, 7rem); }
     .shed-offsets { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.25rem; }
+    .shed-walls { margin-top: clamp(2rem, 5vw, 4rem); }
+    .shed-elevations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 4vw, 2rem); margin-top: 1.25rem; }
+    .shed-elevations h3 { font-size: 1.45rem; margin-bottom: .5rem; }
+    .shed-elevation-ends { display: flex; justify-content: space-between; gap: .5rem; margin-bottom: .35rem; color: var(--muted); }
+    .shed-elevation {
+      position: relative;
+      aspect-ratio: 135 / 89.75;
+      background: var(--soft);
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+    .shed-elevation-item {
+      position: absolute;
+      left: calc(var(--x) * 100% / 135);
+      bottom: calc(var(--y) * 100% / 89.75);
+      width: calc(var(--w) * 100% / 135);
+      height: calc(var(--h) * 100% / 89.75);
+    }
+    .shed-door-trim {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 3px;
+      gap: 2px;
+      border: 2px solid var(--moss);
+      background: var(--white);
+    }
+    .shed-door-trim span {
+      border: 1px solid var(--moss);
+      background: linear-gradient(#dce7df 0 76%, var(--white) 76% 100%);
+    }
+    .shed-elevation-head {
+      display: grid;
+      place-items: center;
+      border: 1px dashed var(--moss);
+      border-radius: .25rem;
+      background: var(--white);
+    }
+    .shed-elevation-transom {
+      border: 1px solid var(--moss);
+      background: #c7dcd2;
+    }
+    .shed-elevation-stud {
+      left: calc(84 * 100% / 135);
+      width: 0;
+      border-left: 1px dashed var(--accent);
+    }
+    .shed-elevations figcaption { margin-top: .65rem; }
+    .shed-elevations figcaption p + p { margin-top: .4rem; }
     @media (max-width: 780px) { .shed-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 680px) { .shed-elevations { grid-template-columns: 1fr; } }
     @media (max-width: 390px) { .shed-offsets { grid-template-columns: 1fr; gap: .5rem; } }
   </style>
 </head>
@@ -85,6 +133,36 @@
         </dl>
       </section>
     </div>
+    <section class="shed-panel shed-walls" id="wall-elevations" aria-labelledby="walls-title">
+      <h2 id="walls-title">East and west wall elevations</h2>
+      <p class="small-note">Viewed from inside, at the same scale. Each drawing uses a wall width of 135 in and a measured height of 89¾ in.</p>
+      <div class="shed-elevations">
+        <figure aria-labelledby="east-wall">
+          <h3 id="east-wall">East wall · French doors</h3>
+          <div class="shed-elevation-ends small-note" aria-hidden="true"><span>North · NE corner</span><span>South</span></div>
+          <div class="shed-elevation" aria-hidden="true">
+            <div class="shed-elevation-item shed-door-trim" style="--x:12;--w:65;--y:0;--h:82"><span></span><span></span></div>
+          </div>
+          <figcaption>
+            <p>Trim starts <strong>12 in</strong> from the inside northeast corner and is <strong>65 in</strong> wide. The top of the trim is <strong>82 in</strong> above the floor.</p>
+            <p>Door leaves are <strong>77 in</strong> tall, excluding trim and threshold.</p>
+          </figcaption>
+        </figure>
+        <figure aria-labelledby="west-wall">
+          <h3 id="west-wall">West wall · alley side</h3>
+          <div class="shed-elevation-ends small-note" aria-hidden="true"><span>South · SW corner</span><span>North</span></div>
+          <div class="shed-elevation" aria-hidden="true">
+            <div class="shed-elevation-item shed-elevation-head small-note" style="--x:6;--w:36.5;--y:72;--h:12">Mini-split</div>
+            <div class="shed-elevation-item shed-elevation-transom" style="--x:62.75;--w:42.5;--y:68;--h:12.5"></div>
+            <div class="shed-elevation-item shed-elevation-stud" style="--y:0;--h:89.75"></div>
+          </div>
+          <figcaption>
+            <p>Proposed <strong>42½ × 12½ in</strong> transom rough opening, bottom at <strong>68 in</strong>. The dashed line marks the stud it crosses on the assumed 24 in grid.</p>
+            <p>Proposed mini-split at the south end, bottom at <strong>72 in</strong>. Confirm framing and equipment clearances before installation.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
   </main>
 </body>
 </html>
