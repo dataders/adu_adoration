@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rear-yard placement and measured interior dimensions of the 10 by 16 foot shed.">
+  <title>Backyard shed · A place in the garden</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .shed-intro { padding-block: clamp(2rem, 7vw, 6rem) 2rem; }
+    .shed-intro h1 { font-size: clamp(3.25rem, 8vw, 6.5rem); }
+    .shed-intro p { margin-top: 1rem; max-width: 46ch; color: var(--muted); }
+    .shed-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(15rem, 2fr); gap: clamp(1rem, 4vw, 3rem); align-items: start; }
+    .shed-panel { background: var(--white); border: 1px solid var(--line); padding: clamp(1rem, 3vw, 2rem); }
+    .shed-panel h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem; }
+    .shed-panel figure svg { display: block; width: 100%; height: auto; color: var(--moss); }
+    .shed-panel figcaption { margin-top: 1rem; color: var(--muted); }
+    .shed-panel dt { color: var(--muted); font-size: .95rem; }
+    .shed-panel dd { font: 1.65rem/1.2 var(--serif); margin: .25rem 0 0; }
+    .shed-panel dl > div { padding-block: 1rem; border-top: 1px solid var(--line); }
+    .shed-panel dl > div:last-child { padding-bottom: 0; }
+    .shed-page { padding-bottom: clamp(3rem, 8vw, 7rem); }
+    .shed-offsets { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.25rem; }
+    @media (max-width: 780px) { .shed-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 390px) { .shed-offsets { grid-template-columns: 1fr; gap: .5rem; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="index.html"><span class="brand-mark" aria-hidden="true">⌂</span> A place in the garden</a>
+  </header>
+  <main class="wrap shed-page" id="content">
+    <header class="shed-intro">
+      <h1>Backyard shed</h1>
+      <p>A 10 × 16 ft shed beside the existing shed near the rear alley. The placement drawing carries forward the two wall offsets from the prior site plan.</p>
+    </header>
+    <div class="shed-layout">
+      <section class="shed-panel" aria-labelledby="placement">
+        <h2 id="placement">Rear-yard placement</h2>
+        <figure>
+          <svg viewBox="0 0 500 435" role="img" aria-labelledby="plan-title plan-desc" font-family="system-ui, sans-serif">
+            <title id="plan-title">Working rear-yard plan for the 10 by 16 foot shed</title>
+            <desc id="plan-desc">North is up. The new shed is north of the existing shed. The prior site plan shows 18 feet between the alley property line and the west wall, and 5 feet between the north property line and the north wall. Those offsets are pending confirmation for the 10 by 16 foot shed. The house is to the east.</desc>
+            <path d="M60 50 H458 V410 H60 Z" fill="#f1f3ec"/>
+            <path d="M458 50 H60 V410 H458" fill="none" stroke="#879481" stroke-width="2"/>
+            <path d="M440 50 H458 V410 H440" fill="none" stroke="#879481" stroke-dasharray="4 5"/>
+            <text x="60" y="30" fill="currentColor" font-size="17" font-weight="600">North property line</text>
+            <text x="32" y="234" transform="rotate(-90 32 234)" text-anchor="middle" fill="currentColor" font-size="16">Alley / west property line</text>
+            <text x="60" y="433" fill="currentColor" font-size="16">South property line</text>
+            <path d="M418 35 V13 l-6 8 m6-8 6 8" fill="none" stroke="currentColor" stroke-width="2"/>
+            <text x="431" y="28" fill="currentColor" font-size="17" font-weight="600">N</text>
+            <rect x="124" y="266" width="144" height="96" fill="#e3e5dd" stroke="#879481" stroke-width="2"/>
+            <text x="196" y="311" text-anchor="middle" fill="currentColor" font-size="16">Existing shed</text>
+            <text x="196" y="335" text-anchor="middle" fill="currentColor" font-size="16">18 × 12 ft</text>
+            <rect x="204" y="90" width="80" height="128" fill="#465846"/>
+            <g fill="#fffefb" text-anchor="middle" font-size="16">
+              <text x="244" y="147">New</text>
+              <text x="244" y="170">10 × 16 ft</text>
+            </g>
+            <g fill="none" stroke="#a6573d" stroke-width="1.5">
+              <path d="M60 242 H204 M60 236 V248 M204 236 V248 M204 218 V236"/>
+              <path d="M308 50 V90 M302 50 H314 M302 90 H314 M284 90 H302"/>
+            </g>
+            <g fill="#803f2a" font-size="17" font-weight="600">
+              <text x="132" y="232" text-anchor="middle">18 ft*</text>
+              <text x="320" y="75">5 ft*</text>
+            </g>
+            <path d="M334 186 H430 l-8-6 m8 6-8 6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <text x="334" y="174" fill="currentColor" font-size="16">Toward house</text>
+          </svg>
+          <figcaption>*Offsets are from the prior site plan. Confirm them against the current exterior walls and property lines.</figcaption>
+        </figure>
+        <dl class="shed-offsets">
+          <div><dt>Rear property line to west wall</dt><dd>18 ft*</dd></div>
+          <div><dt>North property line to north wall</dt><dd>5 ft*</dd></div>
+        </dl>
+      </section>
+      <section class="shed-panel" aria-labelledby="measurements">
+        <h2 id="measurements">Measurements</h2>
+        <dl>
+          <div><dt>Nominal exterior footprint</dt><dd>10 × 16 ft · 160 sq ft</dd></div>
+          <div><dt>Measured interior floor area</dt><dd>112 × 135 in · 105 sq ft</dd></div>
+          <div><dt>Interior east and west wall height</dt><dd>89¾ in · 7 ft 5¾ in</dd></div>
+        </dl>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
