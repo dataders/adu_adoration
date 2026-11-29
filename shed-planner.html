@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shed placement lab · 112 W 29th St</title>
+  <meta name="theme-color" content="#f5f3ec">
+  <link rel="stylesheet" href="shed/planner.css">
+  <script type="importmap">{"imports":{"three":"./model/vendor/three.module.js"}}</script>
+  <script type="module" src="shed/planner.mjs"></script>
+</head>
+<body>
+  <header><a class="home" href="shed.html">⌂ <span>Backyard shed</span></a><span class="edition">EARLIER 8 × 16 STUDY</span><a href="plan/site-plan-option-f-architect.pdf">Original site plan ↗</a></header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">A little space, sooner.</p><h1>Find its place <em>in the yard.</em></h1></div><p>An 8 × 16 ft Ulrich shed, north of the shed you already have. Move it around. Turn the doors toward the garden. Leave room to get to the storage.</p></section>
+    <div class="workspace">
+      <aside class="controls" aria-label="Placement controls">
+        <div class="panel-title"><span class="step">01</span><h2>Try a starting point</h2></div>
+        <div class="presets"><button data-preset="rear" class="preset"><strong>Near the alley</strong><span>8 ft rear · doors east</span></button><button data-preset="aligned" class="preset"><strong>Line up the fronts</strong><span>Match the existing shed’s east wall</span></button><button data-preset="south" class="preset"><strong>Turn toward the old shed</strong><span>French doors south · storage east</span></button></div>
+        <div class="panel-title"><span class="step">02</span><h2>Make it your own</h2></div>
+        <label class="field">Rear / alley offset <span class="unit-input"><input id="rear" type="number" step="0.25" min="-50" max="148"><span>ft</span></span></label>
+        <label class="field">North boundary offset <span class="unit-input"><input id="north" type="number" step="0.25" min="-50" max="45"><span>ft</span></span></label>
+        <p class="hint">Offsets measure the nearest wall corner, including when rotated.</p>
+        <div class="field"><label for="angle">Rotation</label><span class="unit-input"><input id="angle" type="number" step="1" min="0" max="360"><span>°</span></span></div>
+        <input id="rotation" type="range" min="0" max="359" step="1" aria-label="Shed rotation">
+        <div class="turns"><button id="left">↶ 15°</button><button id="quarter">Rotate 90°</button><button id="right">↷ 15°</button></div>
+        <p id="orientation" class="orientation"></p>
+        <details><summary>Dimensions &amp; working assumptions</summary><div class="detail-content">
+          <label class="field">French-door wall <span class="unit-input"><input id="width" type="number" min="6" max="40" step="0.5"><span>ft</span></span></label>
+          <label class="field">Building depth <span class="unit-input"><input id="depth" type="number" min="6" max="30" step="0.5"><span>ft</span></span></label>
+          <p class="hint">16 × 8 ft nominal size supplied by you. Includes both spaces.</p>
+          <label class="field">Storage bay length <span class="unit-input"><input id="storage" type="number" min="1" max="8" step="0.25"><span>ft</span></span></label>
+          <label class="field">Roof overhang <span class="unit-input"><input id="overhang" type="number" min="0" max="3" step="0.25"><span>ft</span></span></label>
+          <label class="field">Door approach space <span class="unit-input"><input id="approach" type="number" min="1" max="12" step="0.5"><span>ft</span></span></label>
+          <label class="field">Offset planning guide <span class="unit-input"><input id="guide" type="number" min="0" max="20" step="0.5"><span>ft</span></span></label>
+          <p class="hint">Bay partition, door widths / positions, 9-in overhang, and 3-ft approach are assumptions. Approach boxes are space allowances, not measured door swings. The guide is a comparison target, not a zoning determination.</p>
+        </div></details>
+        <details open><summary>Fence &amp; drawing layers</summary><div class="detail-content checks">
+          <label><input id="fenceRemoved" type="checkbox"> Remove cross-yard fence + gate</label>
+          <p class="hint">Runs north from the existing shed’s east end. Fence and closed gate are shown by default. Gate location, width, swing, and fence height are approximate; adjust below. Collision checks treat the gate as closed.</p>
+          <label class="field">Fence height <span class="unit-input"><input id="fenceHeight" type="number" min="2" max="8" step="0.5"><span>ft</span></span></label>
+          <label class="field">Gate width <span class="unit-input"><input id="gateWidth" type="number" min="2" max="8" step="0.5"><span>ft</span></span></label>
+          <label class="field">Shed to gate start <span class="unit-input"><input id="gateOffset" type="number" min="0" max="25" step="0.5"><span>ft</span></span></label>
+          <label><input id="showZones" type="checkbox"> Door approach spaces</label>
+          <label><input id="showRoof" type="checkbox"> Assumed roof overhang</label>
+          <label><input id="showGuide" type="checkbox"> Offset planning guide</label>
+        </div></details>
+      </aside>
+      <section class="drawing-area" aria-label="Interactive site plan">
+        <div class="drawing-toolbar"><div class="segments"><button id="yard" aria-pressed="true">Backyard</button><button id="lot" aria-pressed="false">Whole lot</button><button id="three" aria-pressed="false">3D look</button></div><label class="fence-switch"><input id="fenceVisible" type="checkbox" checked> Show fence + gate</label><button id="theme-toggle" aria-pressed="true">☀ Light mode</button></div>
+        <div class="canvas-wrap"><svg id="plan" viewBox="-10 -53 92 62" role="img" aria-labelledby="planTitle planDesc"><title id="planTitle">Interactive shed placement on existing site plan</title><desc id="planDesc">North is up. Alley is west at left. Drag the green shed to move it; drag the round handle to rotate it. Position and rotation also have numeric controls.</desc></svg><div id="three-view" hidden></div><span class="canvas-badge">INTERIM SHED STUDY</span><div class="canvas-help" id="canvas-help">Drag shed to move · round handle to rotate · arrow keys move selected shed</div></div>
+        <div class="legend"><span><i class="key proposed"></i>New Ulrich</span><span><i class="key existing"></i>Existing shed</span><span><i class="key french"></i>French doors</span><span><i class="key storage"></i>Storage doors</span><span><i class="key fence"></i>Cross-yard fence</span></div>
+        <div class="metrics" aria-live="polite"><div><span>Rear / alley</span><strong id="metric-rear"></strong><small id="roof-rear"></small></div><div><span>North line</span><strong id="metric-north"></strong><small id="roof-north"></small></div><div><span>Existing shed</span><strong id="metric-gap"></strong><small>Shortest wall-to-wall gap</small></div></div>
+        <div id="assessment" role="status"></div>
+        <div class="save-bar"><button id="save" class="primary">＋ Save this layout</button><button id="share">Copy layout link</button><button id="export">Download plan ↓</button><button id="reset" class="quiet">Reset</button></div><p id="notice" role="status"></p>
+        <section class="saved-section"><div class="saved-heading"><h2>Your comparisons</h2><span>Saved in this browser</span></div><div id="saved"></div></section>
+      </section>
+    </div>
+    <section class="standard-gallery" id="standard-gallery" aria-labelledby="gallery-title"><div class="gallery-heading"><div><p class="eyebrow">Three starting points</p><h2 id="gallery-title">Standard placements, in 3D.</h2></div><p>The same camera and 16 × 8 ft building in every view. Fence and gate stay visible so you can compare their relationship to the doors.</p></div><div id="placement-cards" class="placement-cards"></div><p class="hint">Rendered from the placement geometry. Gate position and width, roof overhangs, and heights remain approximate. These are fit studies, not approved setbacks.</p></section>
+    <section class="references"><div class="reference-copy"><p class="eyebrow">The building you’re considering</p><h2>Two spaces.<br>Two ways in.</h2><p>The French doors are on the long wall. Stand in front of them: the storage entrance is on your right, on the short end. Both entrances rotate with the building in this tool.</p><p class="source-note">Existing conditions come from the <a href="images/02-handdrawn-siteplan-back-half.png">owner’s field sketch</a> and <a href="plan/generate_site_plan.py">site-plan geometry</a>: 45 × 148 ft lot; existing shed 18 × 12 ft at 8 ft from the alley and 6 ft from the south line. This study retains the existing shed. The ADU remains a separate design.</p></div><figure><img src="shed/ulrich-front.png" alt="Gray Ulrich shed with two glass French doors on its long wall" loading="lazy"><figcaption><span class="dot teal"></span>French-door front · 16-ft side</figcaption></figure><figure><img src="shed/ulrich-storage.png" alt="White double barn doors into storage on the right-hand short end of the Ulrich shed" loading="lazy"><figcaption><span class="dot amber"></span>Storage end · 8-ft side</figcaption></figure></section>
+
+    <footer>Fit study only. Confirm exterior measurements, roof edges, fence alignment, delivery access, and applicable setbacks before siting. Trees, utilities, grade, and delivery turning paths are not modeled. The 3D view uses illustrative heights (8-ft shed walls / 10-ft ridge); existing roofs are simplified.</footer>
+    <noscript>This placement tool needs JavaScript. The linked original site plan and field sketches remain available.</noscript>
+  </main>
+</body>
+</html>

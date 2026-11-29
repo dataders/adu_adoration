@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backyard shed explorer · A place in the garden</title>
+  <meta name="description" content="Explore the backyard shed in 3D and lay out windows and the mini-split.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports":{"three":"./model/vendor/three.module.js"}}</script>
+  <script type="module" src="shed-explorer.mjs"></script>
+  <style>
+    .shed-page{padding-bottom:4rem}
+    .shed-page h1{font-size:clamp(3rem,8vw,6rem);margin-bottom:1rem}
+    .shed-page h2{font-size:2.2rem;margin-bottom:.65rem}
+    .shed-page header p,.shed-note{color:var(--muted)}
+    .shed-intro{margin:2rem 0}
+    .shed-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(18rem,1fr);align-items:start;gap:1rem}
+    .shed-viewer,.shed-controls{background:var(--white);border:1px solid var(--line);min-width:0}
+    .shed-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;padding:.7rem}
+    .shed-layers{border:0;border-top:1px solid var(--line);margin:0;padding:.35rem .7rem .68rem;min-width:0}
+    .shed-layers legend{padding:0 .3rem;color:var(--muted);font-size:.9rem}
+    .shed-layer-options{display:flex;flex-wrap:wrap;gap:.35rem 1rem}
+    .shed-layer-options label{display:inline-flex;align-items:center;gap:.33rem;font-size:.9rem}
+    .shed-page button,.shed-page select,.shed-page input{font:inherit;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:0;padding:.42rem .65rem;max-width:100%}
+    .shed-page button[aria-pressed="true"]{background:var(--moss);color:var(--white);border-color:var(--moss)}
+    .shed-page button:hover{border-color:var(--moss)}
+    .shed-page :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .shed-canvas{height:clamp(22rem,46vw,42rem);background:#e9ece3;position:relative}
+    .shed-canvas canvas{display:block;width:100%;height:100%;touch-action:none}
+    .shed-dimension-overlay{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+    .shed-dimension-overlay line{stroke:#344b43;stroke-width:1.2}
+    .shed-dimension-overlay text{font:600 12px var(--sans);fill:#263b34;stroke:#f8f8ef;stroke-width:3.5px;paint-order:stroke;text-anchor:middle}
+    .shed-canvas p{padding:1rem}
+    .shed-elevation{width:100%;display:block;background:#f5f4ed;touch-action:none}
+    .shed-elevation [data-movable]{cursor:grab}
+    .shed-elevation.is-dragging [data-movable]{cursor:grabbing}
+    .shed-elevation path,.shed-elevation [data-dimension]{pointer-events:none}
+    .shed-note{margin:0;padding:.7rem .85rem;font-size:.9rem}
+    .shed-controls{padding:1rem}
+    .shed-controls fieldset{border:0;padding:0;margin:0 0 1rem;min-width:0}
+    .shed-controls fieldset+fieldset{border-top:1px solid var(--line);padding-top:1rem}
+    .shed-controls label{display:flex;flex-direction:column;gap:.2rem;font-size:.92rem;margin-bottom:.65rem}
+    .shed-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem}
+    .shed-actions{display:flex;gap:.4rem;flex-wrap:wrap}
+    .shed-status{padding:.65rem 0;margin:0;color:var(--moss);font-size:.92rem}
+    .shed-status[data-warning="true"]{color:#843f2e}
+    .shed-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem;border-top:1px solid var(--line);margin-top:1.5rem;padding-top:1rem}
+    .shed-facts dd{margin:0;font-family:var(--serif);font-size:1.15rem}
+    @media(max-width:900px){.shed-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header wrap"><a class="wordmark" href="shed.html"><span class="brand-mark" aria-hidden="true">⌂</span> Backyard shed</a></header>
+  <main class="wrap shed-page" id="content">
+    <header class="shed-intro">
+      <h1>Backyard shed explorer</h1>
+      <p>Place transoms and the mini-split, then check the layout from inside, from the alley, or against the wall framing.</p>
+    </header>
+    <div class="shed-grid">
+      <section class="shed-viewer" aria-label="Shed model and wall elevation">
+        <div class="shed-toolbar" role="group" aria-label="View">
+          <button type="button" data-view="interior" aria-pressed="true">Inside 3D</button>
+          <button type="button" data-view="exterior" aria-pressed="false">Alley 3D</button>
+          <button type="button" data-view="garden" aria-pressed="false">Garden 3D</button>
+          <button type="button" data-view="yard" aria-pressed="false">Yard 3D</button>
+          <button type="button" data-view="outdoor" aria-pressed="false">Condenser 3D</button>
+          <button type="button" data-view="wall" aria-pressed="false">Wall elevation</button>
+        </div>
+        <fieldset class="shed-layers">
+          <legend>Visible layers</legend>
+          <div class="shed-layer-options">
+            <label><input type="checkbox" data-layer="west"> West wall</label>
+            <label><input type="checkbox" data-layer="east"> East wall</label>
+            <label><input type="checkbox" data-layer="south"> South wall</label>
+            <label><input type="checkbox" data-layer="northEnd"> North end wall</label>
+            <label><input type="checkbox" data-layer="north"> Storage partition</label>
+            <label><input type="checkbox" data-layer="roof"> Roof</label>
+            <label><input type="checkbox" id="dimensions"> Dimensions</label>
+            <label><input type="checkbox" id="studs"> West-wall studs</label>
+          </div>
+        </fieldset>
+        <div class="shed-canvas" id="shed-canvas" aria-label="Orbitable 3D model">
+          <svg class="shed-dimension-overlay" id="shed-dimensions-3d" aria-hidden="true"></svg>
+        </div>
+        <svg id="shed-elevation" class="shed-elevation" role="group" hidden viewBox="0 0 320 215"></svg>
+        <p id="view-note" class="shed-note">Drag to orbit. Scroll or pinch to zoom.</p>
+        <p id="stud-note" class="shed-note" hidden>Estimated studs at 24 in on center. Orange marks studs crossed by a window.</p>
+      </section>
+      <section class="shed-controls" aria-labelledby="layout-title">
+        <h2 id="layout-title">Layout</h2>
+        <form id="shed-form">
+          <fieldset aria-label="Item and wall">
+            <label>Item<select id="item"></select></label>
+            <label>Wall<select id="wall"></select></label>
+            <div class="shed-actions">
+              <button id="add" type="button">Add window</button>
+              <button id="remove" type="button">Remove window</button>
+            </div>
+          </fieldset>
+          <fieldset aria-label="Dimensions and placement">
+            <div class="shed-pair">
+              <label>Width (in)<input id="w" type="number" min="4" step=".25" required></label>
+              <label>Height (in)<input id="h" type="number" min="4" step=".25" required></label>
+            </div>
+            <label><span id="center-label">Center from south corner (in)</span><input id="center" type="number" min="0" step=".25" required></label>
+            <label>Bottom from finished floor (in)<input id="bottom" type="number" min="0" step=".25" required></label>
+            <label id="preset-label">Window preset<select id="preset"></select></label>
+          </fieldset>
+          <fieldset id="framing" aria-label="Stud layout">
+            <label>First stud from south corner (in)<input id="first" type="number" min="0" max="24" step=".25" value="12" required></label>
+          </fieldset>
+          <fieldset aria-label="Outdoor condenser placement">
+            <label>Condenser exterior wall<select id="condenser-wall"></select></label>
+            <label><span id="condenser-center-label">Condenser center from south corner (in)</span>
+              <input id="condenser-center" type="number" step=".25" required>
+            </label>
+            <label>Condenser bottom above grade (in)
+              <input id="condenser-bottom" type="number" min="0" step=".25" required>
+            </label>
+          </fieldset>
+          <button id="reset" type="button">Reset layout</button>
+        </form>
+        <p id="layout-status" class="shed-status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+    <dl class="shed-facts">
+      <div><dt>Exterior footprint</dt><dd>10 × 16 ft · 160 sq ft</dd></div>
+      <div><dt>Finished interior</dt><dd>112 × 135 in · 105 sq ft</dd></div>
+      <div><dt>Unfinished storage</dt><dd>112 × 43 in</dd></div>
+      <div><dt>East and west interior walls</dt><dd>89¾ in high</dd></div>
+      <div><dt>Estimated wall offsets</dt><dd>16 ft rear · 5 ft north</dd></div>
+    </dl>
+    <p class="shed-note">This placement assumes the east wall aligns with the former fence line, plotted 26 ft from the alley property line on the prior plan. That puts the west wall about 16 ft from the alley property line. The 5 ft north offset comes from the prior plan. Confirm both offsets in the field.</p>
+    <p class="shed-note">French-door trim measures 65 × 82 in and starts 12 in from the inside northeast corner of the finished room. The door leaves are 77 in tall. Leaf width, trim profiles, roof and wall thicknesses are schematic.</p>
+    <p class="shed-note">Window sizes are rough openings. The wall-mounted condenser and its bracket spacing are schematic. Confirm framing and equipment clearances before installation.</p>
+  </main>
+</body>
+</html>

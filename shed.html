@@ -21,6 +21,7 @@
     .shed-panel dl > div:last-child { padding-bottom: 0; }
     .shed-page { padding-bottom: clamp(3rem, 8vw, 7rem); }
     .shed-offsets { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.25rem; }
+    .shed-tools { display: flex; flex-wrap: wrap; column-gap: 1.25rem; margin-top: .75rem; }
     .shed-walls { margin-top: clamp(2rem, 5vw, 4rem); }
     .shed-elevations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 4vw, 2rem); margin-top: 1.25rem; }
     .shed-elevations h3 { font-size: 1.45rem; margin-bottom: .5rem; }
@@ -82,6 +83,10 @@
     <header class="shed-intro">
       <h1>Backyard shed</h1>
       <p>A 10 × 16 ft shed beside the existing shed near the rear alley. The placement drawing carries forward the two wall offsets from the prior site plan.</p>
+      <nav class="shed-tools" aria-label="Shed planning tools">
+        <a class="text-link" href="shed-explorer.html">Open the 10 × 16 shed explorer</a>
+        <a class="text-link" href="shed-planner.html">View the earlier 8 × 16 placement study</a>
+      </nav>
     </header>
     <div class="shed-layout">
       <section class="shed-panel" aria-labelledby="placement">
@@ -130,6 +135,7 @@
           <div><dt>Nominal exterior footprint</dt><dd>10 × 16 ft · 160 sq ft</dd></div>
           <div><dt>Measured interior floor area</dt><dd>112 × 135 in · 105 sq ft</dd></div>
           <div><dt>Interior east and west wall height</dt><dd>89¾ in · 7 ft 5¾ in</dd></div>
+          <div><dt>Roof heights measured from ground</dt><dd>8 ft 2 in to eave · 11 ft to ridge</dd></div>
         </dl>
       </section>
     </div>

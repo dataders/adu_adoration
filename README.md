@@ -6,6 +6,16 @@ S0001130005), Richmond, VA 23225.
 
 ## Project status
 
+**Backyard shed:** [Measurements and wall elevations](shed.html) document the nominal
+10 × 16 ft shed. The [interactive explorer](shed-explorer.html) lets you place transoms,
+the indoor mini-split and its outdoor condenser in schematic 3D and wall views.
+
+The [earlier 8 × 16 ft placement study](shed-planner.html) includes drag and rotation,
+setback and door approach checks, saved comparisons, and SVG export. Its measurements
+describe an earlier model. Run the placement geometry checks with
+`node --test shed/geometry.test.mjs`. See the [shed planning notes](shed/README.md)
+for the study's assumptions.
+
 **Option F revision 2 is the current schematic owner study.** It is a 20 × 24 ft, two-story detached
 building with a full-depth garage/shop and owner office below, an approximately 480 sf
 one-bedroom apartment above, a south exterior stair, and stacked east patios. The working ridge datum is 19 ft 10 in; official height measurement and applicable zoning limits remain unverified.
